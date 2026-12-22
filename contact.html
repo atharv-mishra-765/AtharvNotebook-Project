@@ -242,57 +242,6 @@
 
 
 
-<script>
-  (function () {
-    var form = document.getElementById("contact-form");
-    if (!form) return;
-
-    var sendBtn = document.getElementById("send-btn");
-    var sendLabel = document.getElementById("send-label");
-    var successBox = document.getElementById("status-success");
-    var errorBox = document.getElementById("status-error");
-    var errorMsg = document.getElementById("error-msg");
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      successBox.hidden = true;
-      errorBox.hidden = true;
-      sendBtn.disabled = true;
-      sendLabel.textContent = "SENDING...";
-
-      fetch("https://formsubmit.co/ajax/mishra.atharv467@gmail.com", {
-        method: "POST",
-        body: new FormData(form),
-        headers: { "Accept": "application/json" }
-      })
-        .then(function (response) {
-          return response.json().then(function (data) {
-            return { ok: response.ok, data: data };
-          });
-        })
-        .then(function (result) {
-          if (result.ok && (result.data.success === true || result.data.success === "true")) {
-            successBox.hidden = false;
-            form.reset();
-          } else {
-            errorMsg.textContent = (result.data && result.data.message)
-              ? result.data.message
-              : "Could not send right now. Please try again or email mishra.atharv467@gmail.com.";
-            errorBox.hidden = false;
-          }
-        })
-        .catch(function () {
-          errorMsg.textContent = "Connection error while sending. Please check your internet or email mishra.atharv467@gmail.com.";
-          errorBox.hidden = false;
-        })
-        .finally(function () {
-          sendBtn.disabled = false;
-          sendLabel.textContent = "SEND MESSAGE";
-        });
-    });
-  })();
-</script>
 
 
 
